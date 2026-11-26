@@ -1,0 +1,2 @@
+# Tested development dependency
+cryptography==50.0.2

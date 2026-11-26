@@ -1,0 +1,33 @@
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local reports, checkpoints and archives
+reports/
+checkpoints/
+*.backup*
+*.zip
+.release_candidate_path
+
+# Lab certificates and private keys
+lab-tls/
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Local secrets and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Legacy entry points excluded from the native release
+/scanner.py
+/inspect_report.py
