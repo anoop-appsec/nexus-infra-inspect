@@ -57,3 +57,9 @@
 - Same Kali machine; Python 3.13.14.
 - TLS lab startup and other operating systems were not tested.
 - This result supersedes earlier combined-validation-pending notes.
+
+## Fresh GitHub clone — 28 November 2026
+- Commit: 79c18dc.
+- Fresh virtual environment on the same Kali machine.
+- Dependency installation, pip check and scanner help passed.
+- All 26 test methods passed together in 2.966 seconds.

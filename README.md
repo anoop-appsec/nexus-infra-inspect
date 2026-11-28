@@ -1,5 +1,52 @@
 # Nexus Infra Inspect
 
+## Project overview
+
+**Early development release — selected infrastructure inspection checks.**
+
+Nexus Infra Inspect helps assessors collect service and configuration evidence
+using native Python probes, without requiring Nmap. It provides readable
+terminal output and JSON reports, distinguishing observations, review items
+and inconclusive results.
+
+It is not a comprehensive vulnerability scanner or a replacement for manual VAPT.
+
+**Created by [Anoop M V](https://github.com/anoop-appsec)**
+
+**Brand:** NEXUS VULN LABS
+
+**Licence:** [MIT](LICENSE)
+
+### What makes this project useful?
+
+- Automatic selection of supported checks from observed service evidence.
+- Explicit coverage limits and inconclusive results.
+- Partial evidence retained when certificate or cipher checks stop.
+- Local lab fixtures and reusable regression tests.
+
+### Install from GitHub
+
+Repository access is required while the project remains private.
+
+    git clone https://github.com/anoop-appsec/nexus-infra-inspect.git
+    cd nexus-infra-inspect
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python native_scanner.py --help
+
+### Validation evidence
+
+On 28 November 2026, a fresh GitHub clone of commit `79c18dc` installed
+successfully in a new virtual environment on the developer's Kali machine.
+All 26 saved test methods passed together in 2.966 seconds.
+
+This includes mocks and loopback fixtures. It does not establish complete
+protocol coverage, independent certification or compatibility with every OS.
+
+See [the command guide](COMMAND_GUIDE.md) and [test evidence](TEST_RESULTS.md).
+
+
 Native Python network scanner for service discovery, TLS checks and HTTP inspection.
 
 Author: Anoop M V
@@ -96,3 +143,7 @@ complete security-assessment coverage.
 
 Tests include mocks and local fixtures; they do not establish complete
 protocol coverage or compatibility with every operating system.
+
+## Local demonstration
+
+[Reproduce the localhost demonstration](docs/LOCAL_DEMO.md)
