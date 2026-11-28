@@ -26,7 +26,7 @@ It is not a comprehensive vulnerability scanner or a replacement for manual VAPT
 
 ### Install from GitHub
 
-Repository access is required while the project remains private.
+The source code is publicly available under the MIT License.
 
     git clone https://github.com/anoop-appsec/nexus-infra-inspect.git
     cd nexus-infra-inspect
