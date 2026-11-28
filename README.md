@@ -47,19 +47,12 @@ protocol coverage, independent certification or compatibility with every OS.
 See [the command guide](COMMAND_GUIDE.md) and [test evidence](TEST_RESULTS.md).
 
 
-Native Python network scanner for service discovery, TLS checks and HTTP inspection.
+## Requirements
 
-Author: Anoop M V
-Brand: NEXUS VULN LABS
-Status: Development version
-
-## Installation
-Tested on Kali Linux with Python 3.13.14.
-The current probe deadline implementation requires Unix signals.
-
-    python3 -m venv .venv
-    source .venv/bin/activate
-    python -m pip install -r requirements.txt
+- Tested on Kali Linux with Python 3.13.14.
+- Python dependencies are listed in requirements.txt.
+- The deadline implementation requires Unix signals and main-thread execution.
+- Windows support is not validated.
 
 ## Usage
 Automatic checks on the configured default TCP ports:
@@ -102,11 +95,14 @@ JSON and verbose output can contain raw cookie headers.
 Use only on systems you own or are authorised to assess.
 
 ## Tests
-    python -m unittest discover -s tests -p test_regression.py -v
 
-The original 12 regression tests passed in the development environment; the suite has since been expanded.
-Fresh virtual-environment installation passed on Kali Linux with Python 3.13.14 on 25 November 2026. All 12 regression tests passed there. Broader testing and other-platform compatibility remain pending.
-See TEST_RESULTS.md for recorded evidence.
+Run the complete saved suite:
+
+    python -m unittest discover -s tests -p 'test_*.py' -v
+
+All 26 test methods passed from a fresh GitHub clone of commit `79c18dc` on 28 November 2026. The suite includes mocks and local loopback fixtures; it is not complete security-assessment coverage.
+
+See [TEST_RESULTS.md](TEST_RESULTS.md) for historical evidence.
 
 ## Licence
 Released under the MIT License. See LICENSE.
@@ -128,21 +124,6 @@ Copyright (c) 2026 Anoop M V.
 - Delay applies between ports, not individual requests.
 - The JSON display_label_counts field counts legacy messages, not all checks
   or unique findings.
-
-Run all saved tests:
-
-    python -m unittest discover -s tests -p 'test_*.py' -v
-
-All 26 saved test methods passed together in 2.944 seconds on
-26 November 2026. Tests ran from the extracted release-candidate ZIP in a
-fresh virtual environment on the same Kali Linux machine. Dependency
-installation, pip check and scanner --help also passed.
-
-This does not establish compatibility with other operating systems or
-complete security-assessment coverage.
-
-Tests include mocks and local fixtures; they do not establish complete
-protocol coverage or compatibility with every operating system.
 
 ## Local demonstration
 
